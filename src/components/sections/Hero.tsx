@@ -3,7 +3,7 @@ import { SpaceshipFlyby } from "@/components/effects/SpaceshipFlyby";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { LINKS } from "@/data/links";
 import { PROFILE } from "@/data/profile";
-import { ArrowDown, ExternalLink } from "lucide-react";
+import { ArrowDown, ExternalLink, FileText } from "lucide-react";
 
 export function Hero() {
   return (
@@ -44,6 +44,15 @@ export function Hero() {
             >
               LinkedIn
               <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={LINKS.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm text-soft-white/90 transition hover:border-cyan-accent/40 hover:text-cyan-accent"
+            >
+              Resume
+              <FileText className="h-3.5 w-3.5" />
             </a>
           </div>
           <p className="mt-6 text-xs text-soft-white/45">{PROFILE.location}</p>

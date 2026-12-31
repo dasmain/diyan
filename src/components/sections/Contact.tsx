@@ -1,6 +1,6 @@
 import { LINKS } from "@/data/links";
 import { PROFILE } from "@/data/profile";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { FileText, Github, Linkedin, Mail } from "lucide-react";
 
 const CONTACT_LINKS = [
   {
@@ -17,6 +17,11 @@ const CONTACT_LINKS = [
     label: "Email",
     href: LINKS.email,
     icon: Mail,
+  },
+  {
+    label: "Resume",
+    href: LINKS.resume,
+    icon: FileText,
   },
 ] as const;
 

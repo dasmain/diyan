@@ -10,7 +10,7 @@ export const LINKS = {
   wpmCalculator: "https://github.com/dasmain/wpm-calculator",
   smartAttendance: "https://github.com/dasmain/SmartAttendance",
   befit: "https://github.com/dasmain/BeFit",
-  resume: "",
+  resume: `${import.meta.env.BASE_URL}Diyan-Ali-Shaikh-Resume.pdf`,
   twitter: "",
   calendly: "",
 } as const;
