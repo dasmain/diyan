@@ -1,13 +1,11 @@
+import { createShaderCanvas } from "./shaderCanvas";
+
 // The photo only covers the latitudes that can ever be seen at this tilt.
 const PHOTO_TOP = 67;
 const PHOTO_BOTTOM = -4;
 const VIEW_LATITUDE = -25;
 /** Share of the globe's height that shows above the bottom of the canvas. */
 const VISIBLE = 0.3;
-
-const VERTEX = `
-attribute vec2 corner;
-void main() { gl_Position = vec4(corner, 0.0, 1.0); }`;
 
 // No mesh: each pixel works out which point of the globe it is looking at.
 const FRAGMENT = `
@@ -45,37 +43,9 @@ void main() {
 
 /** Prepares the globe, or returns null where the browser cannot draw it. */
 export function createEarth(canvas: HTMLCanvasElement, photo: ImageBitmap) {
-  const gl = canvas.getContext("webgl2", { antialias: false });
-  const program = gl?.createProgram();
-  if (!gl || !program) return null;
-
-  for (const [type, source] of [
-    [gl.VERTEX_SHADER, VERTEX],
-    [gl.FRAGMENT_SHADER, FRAGMENT],
-  ] as const) {
-    const shader = gl.createShader(type);
-    if (!shader) return null;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-  }
-  gl.bindAttribLocation(program, 0, "corner");
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-  gl.useProgram(program);
-
-  // one triangle large enough to cover the whole canvas
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);
-  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, photo);
-  gl.generateMipmap(gl.TEXTURE_2D);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
-  const uniform = (name: string) => gl.getUniformLocation(program, name);
+  const shader = createShaderCanvas(canvas, FRAGMENT, photo);
+  if (!shader) return null;
+  const { gl, uniform, draw } = shader;
   const center = uniform("center");
   const radius = uniform("radius");
   const longitude = uniform("longitude");
@@ -85,11 +55,10 @@ export function createEarth(canvas: HTMLCanvasElement, photo: ImageBitmap) {
   return (facing: number, dark: number) => {
     const { width, height } = canvas;
     const r = height / (VISIBLE * 2);
-    gl.viewport(0, 0, width, height);
     gl.uniform2f(center, width / 2, height - r);
     gl.uniform1f(radius, r);
     gl.uniform1f(longitude, facing % 360);
     gl.uniform1f(nightBelow, 1 - VISIBLE * 2 * (1 - dark));
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    draw();
   };
 }

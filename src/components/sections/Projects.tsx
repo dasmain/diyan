@@ -1,15 +1,21 @@
 import { Constellation } from "@/components/effects/Constellation";
+import { ProjectGlobe } from "@/components/effects/ProjectGlobe";
 import {
   CardBody,
   CardContainer,
   CardItem,
 } from "@/components/ui/3d-card";
+import type { CountryName } from "@/data/countries";
 import { PROJECTS } from "@/data/projects";
+import { useState } from "react";
 
 export function Projects() {
+  const [country, setCountry] = useState<CountryName | null>(null);
+
   return (
-    <section id="projects" className="relative z-10 px-6 py-24">
-      <div className="mx-auto max-w-6xl">
+    <section id="projects" className="relative z-10 px-6 pb-24 pt-20">
+      <ProjectGlobe onSelect={setCountry} />
+      <div id="work-projects" className="mx-auto max-w-6xl pt-24">
         <h2 data-reveal className="font-display text-3xl font-semibold text-soft-white sm:text-4xl">
           Work Projects
         </h2>
@@ -24,7 +30,10 @@ export function Projects() {
                 containerClassName="items-stretch py-0"
                 className="w-full items-stretch"
               >
-                <CardBody className="glass-panel group/card relative rounded-2xl p-6">
+                <CardBody
+                  data-active={country !== null && project.countries.includes(country)}
+                  className="glass-panel group/card relative rounded-2xl p-6"
+                >
                   <CardItem translateZ={60} className="w-full">
                     <Constellation name={project.constellation} />
                   </CardItem>

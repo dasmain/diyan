@@ -1,4 +1,5 @@
 import type { ConstellationName } from "./constellations";
+import type { CountryName } from "./countries";
 
 export type ProjectItem = {
   name: string;
@@ -6,6 +7,7 @@ export type ProjectItem = {
   stack: string[];
   highlight?: string;
   constellation: ConstellationName;
+  countries: CountryName[];
 };
 
 export const PROJECTS: ProjectItem[] = [
@@ -16,6 +18,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["MERN"],
     highlight: "Event-ready gameplay",
     constellation: "candle",
+    countries: ["Australia"],
   },
   {
     name: "AI Trading Platform",
@@ -32,6 +35,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     highlight: "AI-powered trading",
     constellation: "priceChart",
+    countries: ["United States"],
   },
   {
     name: "DICOM Viewer",
@@ -40,6 +44,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["React", "cornerstoneTools"],
     highlight: "Clinical imaging UX",
     constellation: "lungs",
+    countries: ["Pakistan", "Saudi Arabia"],
   },
   {
     name: "Telehealth Platform",
@@ -48,6 +53,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["MERN", "Jitsi", "PostgreSQL"],
     highlight: "Live clinical video calling",
     constellation: "videoCall",
+    countries: ["Saudi Arabia", "Pakistan"],
   },
   {
     name: "Radiologist Workflow Platform",
@@ -56,6 +62,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["Next.js", ".NET Core"],
     highlight: "Imaging ops at scale",
     constellation: "monitor",
+    countries: ["Saudi Arabia", "Pakistan", "Dubai, UAE"],
   },
   {
     name: "Medical Record Center",
@@ -64,6 +71,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["React", "AWS S3"],
     highlight: "Databaseless file sharing",
     constellation: "folder",
+    countries: ["United Kingdom"],
   },
   {
     name: "Laboratory Information System",
@@ -72,6 +80,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["React", "Node.js", "PostgreSQL", "HL7", "FHIR"],
     highlight: "Healthcare interoperability",
     constellation: "flask",
+    countries: ["Pakistan"],
   },
   {
     name: "Hospital Inventory System",
@@ -80,5 +89,6 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["React", "Node.js", "PostgreSQL", "RFID"],
     highlight: "RFID-backed tracking",
     constellation: "taggedBox",
+    countries: ["Dubai, UAE"],
   },
 ];

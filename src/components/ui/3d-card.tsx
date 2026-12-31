@@ -71,12 +71,11 @@ export function CardContainer({
 export function CardBody({
   children,
   className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+  ...rest
+}: React.ComponentPropsWithoutRef<"div">) {
   return (
     <div
+      {...rest}
       className={cn(
         "h-auto w-full [transform-style:preserve-3d] [&>*]:[transform-style:preserve-3d]",
         className,
