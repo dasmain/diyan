@@ -12,6 +12,11 @@ export type CaseStudy = {
     outcomes: { claim: string; found: string; verdict: string; passed: boolean }[];
   };
   checks: { title: string; text: string }[];
+  realMoney: {
+    intro: string;
+    modes: { title: string; text: string }[];
+    paragraphs: string[];
+  };
   result: string;
   lesson: string;
 };
@@ -19,7 +24,7 @@ export type CaseStudy = {
 export const AI_TRADING_PLATFORM: CaseStudy = {
   slug: "ai-trading-platform",
   summary:
-    "People describe a trading strategy in plain English, test it on past prices, then let it run on live market data.",
+    "People describe a trading strategy in plain English, test it on past prices, then run it live in a simulated portfolio or a real brokerage account.",
   facts: [
     { label: "Role", value: "Software Engineer, full stack" },
     { label: "Team", value: "Small product team" },
@@ -28,7 +33,7 @@ export const AI_TRADING_PLATFORM: CaseStudy = {
   ],
   problem:
     "Plenty of people can explain a trading idea in one sentence. Far fewer can turn it into code. An AI model can read that sentence, but it can also misread a chart or make up a number, and here a wrong number means a wrong trade. The job was to use the model for language without trusting it with facts.",
-  part: "I wrote most of the strategy engine: the AI builder, the backtests, the live checks and the rules that guard each trade. I also built most of the screens people use to create a strategy.",
+  part: "I wrote most of the strategy engine: the AI builder, the backtests, the live checks and the rules that guard each trade. I built most of the link to real brokerage accounts too, along with most of the screens people use to create a strategy.",
   steps: [
     {
       title: "Describe",
@@ -94,8 +99,26 @@ export const AI_TRADING_PLATFORM: CaseStudy = {
       text: "Buy, sell or hold, the reason is saved in plain English for the user to read.",
     },
   ],
+  realMoney: {
+    intro:
+      "A strategy can also trade through a real brokerage account that the user connects. A mistake here can cost someone real money, so nothing reaches the broker without the user's permission.",
+    modes: [
+      {
+        title: "Ask me first",
+        text: "This is the default. The user gets an email with the suggested trade, previews what it would do to their account, then confirms or dismisses it.",
+      },
+      {
+        title: "Trade for me",
+        text: "The user approves one strategy on one account. That approval expires, can be withdrawn at any time, and has to be given again if the strategy changes.",
+      },
+    ],
+    paragraphs: [
+      "Before an automatic order goes out, the platform asks the broker for a fresh price. It stops if the price has moved too far since the signal, if another order is still waiting, or if the daily limit is reached.",
+      "I also built much of the in-app brokerage: applying for an account, adding money, and trading stocks and options. A licensed broker holds the accounts and the money. Sensitive steps, such as placing an order, ask the user to confirm it's really them.",
+    ],
+  },
   result:
-    "One sentence can now become a strategy that someone can backtest and run on live market data in a simulated portfolio, with a written reason behind every decision.",
+    "One sentence can now become a strategy that someone can backtest and run live, in a simulated portfolio or a connected brokerage account, with a written reason behind every decision.",
   lesson:
     "Let the model interpret. Let code handle anything that has to be exact.",
 };

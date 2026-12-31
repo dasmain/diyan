@@ -164,6 +164,21 @@ export function CaseStudyView({ project, study, drawing, onClose }: CaseStudyVie
             </ul>
           </Part>
 
+          <Part title="Trading with real money">
+            <p>{study.realMoney.intro}</p>
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {study.realMoney.modes.map(({ title, text }) => (
+                <li key={title} className="rounded-xl border border-white/15 bg-white/3 p-5">
+                  <h4 className="font-display text-base font-semibold text-soft-white">{title}</h4>
+                  <p className="mt-1 text-sm leading-relaxed">{text}</p>
+                </li>
+              ))}
+            </ul>
+            {study.realMoney.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </Part>
+
           <Part title="The result">
             <p>{study.result}</p>
             <p className="border-l-2 border-cyan-accent pl-5 font-display text-xl leading-snug text-soft-white">
