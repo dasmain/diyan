@@ -1,4 +1,4 @@
-import { AI_TRADING_PLATFORM, type CaseStudy } from "./caseStudies";
+import { AI_TRADING_PLATFORM, DICOM_VIEWER, type CaseStudy } from "./caseStudies";
 import type { ConstellationName } from "./constellations";
 import type { CountryName } from "./countries";
 
@@ -44,10 +44,11 @@ export const PROJECTS: ProjectItem[] = [
     name: "DICOM Viewer",
     description:
       "Medical imaging viewer with cornerstone tooling for radiologist-grade review workflows.",
-    stack: ["React", "cornerstoneTools"],
+    stack: ["React", "cornerstoneTools", "AWS S3"],
     highlight: "Clinical imaging UX",
     constellation: "lungs",
     countries: ["Pakistan", "Saudi Arabia"],
+    caseStudy: DICOM_VIEWER,
   },
   {
     name: "Telehealth Platform",

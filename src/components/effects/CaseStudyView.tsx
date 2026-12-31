@@ -122,62 +122,60 @@ export function CaseStudyView({ project, study, drawing, onClose }: CaseStudyVie
             {study.decision.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            {study.decision.points && <Points points={study.decision.points} />}
           </Part>
 
-          <Part title="Checking the AI's answer">
-            <p>
-              When a rule depends on exact prices, the model has to show its numbers, and code
-              compares them with the real ones. Here is a made-up example for the strategy{" "}
-              <q className="text-soft-white">{study.example.strategy}</q>
-            </p>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {study.example.outcomes.map(({ claim, found, verdict, passed }) => (
-                <div
-                  key={verdict}
-                  className={cn(
-                    "rounded-xl border bg-white/3 p-5 text-sm",
-                    passed ? "border-cyan-accent/40" : "border-rose-300/40",
-                  )}
-                >
-                  <p className="text-xs text-soft-white/60">The AI says</p>
-                  <p className="mt-1 text-soft-white">{claim}</p>
-                  <p className="mt-4 text-xs text-soft-white/60">The real closing prices</p>
-                  <p className="mt-1 text-soft-white">{found}</p>
-                  <p className={cn("mt-4 flex gap-2", passed ? "text-cyan-accent" : "text-rose-300")}>
-                    {passed ? (
-                      <Check className="mt-0.5 h-4 w-4 shrink-0" />
-                    ) : (
-                      <X className="mt-0.5 h-4 w-4 shrink-0" />
+          {study.example && (
+            <Part title="Checking the AI's answer">
+              <p>
+                When a rule depends on exact prices, the model has to show its numbers, and code
+                compares them with the real ones. Here is a made-up example for the strategy{" "}
+                <q className="text-soft-white">{study.example.strategy}</q>
+              </p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {study.example.outcomes.map(({ claim, found, verdict, passed }) => (
+                  <div
+                    key={verdict}
+                    className={cn(
+                      "rounded-xl border bg-white/3 p-5 text-sm",
+                      passed ? "border-cyan-accent/40" : "border-rose-300/40",
                     )}
-                    {verdict}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <ul className="grid gap-x-8 gap-y-5 pt-4 sm:grid-cols-2">
-              {study.checks.map(({ title, text }) => (
-                <li key={title}>
-                  <h4 className="font-display text-base font-semibold text-soft-white">{title}</h4>
-                  <p className="mt-1 text-sm leading-relaxed">{text}</p>
-                </li>
-              ))}
-            </ul>
-          </Part>
+                  >
+                    <p className="text-xs text-soft-white/60">The AI says</p>
+                    <p className="mt-1 text-soft-white">{claim}</p>
+                    <p className="mt-4 text-xs text-soft-white/60">The real closing prices</p>
+                    <p className="mt-1 text-soft-white">{found}</p>
+                    <p className={cn("mt-4 flex gap-2", passed ? "text-cyan-accent" : "text-rose-300")}>
+                      {passed ? (
+                        <Check className="mt-0.5 h-4 w-4 shrink-0" />
+                      ) : (
+                        <X className="mt-0.5 h-4 w-4 shrink-0" />
+                      )}
+                      {verdict}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <Points points={study.example.checks} />
+            </Part>
+          )}
 
-          <Part title="Trading with real money">
-            <p>{study.realMoney.intro}</p>
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {study.realMoney.modes.map(({ title, text }) => (
-                <li key={title} className="rounded-xl border border-white/15 bg-white/3 p-5">
-                  <h4 className="font-display text-base font-semibold text-soft-white">{title}</h4>
-                  <p className="mt-1 text-sm leading-relaxed">{text}</p>
-                </li>
+          {study.sections.map(({ title, intro, cards, paragraphs }) => (
+            <Part key={title} title={title}>
+              <p>{intro}</p>
+              <ul className={cn("grid gap-4", cards.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
+                {cards.map((card) => (
+                  <li key={card.title} className="rounded-xl border border-white/15 bg-white/3 p-5">
+                    <h4 className="font-display text-base font-semibold text-soft-white">{card.title}</h4>
+                    <p className="mt-1 text-sm leading-relaxed">{card.text}</p>
+                  </li>
+                ))}
+              </ul>
+              {paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
               ))}
-            </ul>
-            {study.realMoney.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </Part>
+            </Part>
+          ))}
 
           <Part title="The result">
             <p>{study.result}</p>
@@ -215,5 +213,18 @@ function Part({ title, children }: { title: string; children: ReactNode }) {
       <h3 className="text-balance font-display text-2xl font-semibold text-soft-white">{title}</h3>
       <div className="mt-4 space-y-4 leading-relaxed">{children}</div>
     </section>
+  );
+}
+
+function Points({ points }: { points: { title: string; text: string }[] }) {
+  return (
+    <ul className="grid gap-x-8 gap-y-5 pt-4 sm:grid-cols-2">
+      {points.map(({ title, text }) => (
+        <li key={title}>
+          <h4 className="font-display text-base font-semibold text-soft-white">{title}</h4>
+          <p className="mt-1 text-sm leading-relaxed">{text}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
