@@ -9,12 +9,12 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 pb-20 pt-28"
+      className="relative flex min-h-screen items-center justify-center overflow-x-clip px-6 pb-20 pt-28"
     >
       <SpaceshipFlyby />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2">
-        <div>
+        <div className="relative z-10">
           <p className="mb-3 font-orbit text-xs tracking-[0.25em] text-cyan-accent/80 uppercase">
             Portfolio
           </p>

@@ -11,6 +11,13 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-orbit: "Orbitron", ui-sans-serif, system-ui, sans-serif;
+  --animate-sun: sun 3.2s ease-in-out infinite;
+
+  @keyframes sun {
+    50% {
+      transform: scale(1.08);
+    }
+  }
 }
 
 html {
@@ -41,6 +48,38 @@ body {
   background: color-mix(in srgb, white 4%, transparent);
   border: 1px solid color-mix(in srgb, white 10%, transparent);
   backdrop-filter: blur(12px);
+}
+
+@media screen {
+  .reveal-pending:not(.constellation) {
+    opacity: 0;
+  }
+
+  .constellation.reveal-pending .constellation-line {
+    stroke-dashoffset: 1;
+    transition: none;
+  }
+
+  .constellation.reveal-pending .constellation-star {
+    opacity: 0.25;
+    transition: none;
+  }
+}
+
+.constellation-line {
+  stroke: var(--color-cyan-accent);
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 600ms ease-out;
+}
+
+.constellation-star {
+  transition: opacity 500ms ease-out;
+}
+
+.group\/card:hover .constellation-line {
+  stroke-opacity: 0.9;
 }
 
 .nebula-glow {

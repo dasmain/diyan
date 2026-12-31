@@ -5,10 +5,10 @@ export function Experience() {
   return (
     <section id="experience" className="relative z-10 px-6 py-24">
       <div className="mx-auto max-w-6xl">
-        <h2 className="font-display text-3xl font-semibold text-soft-white sm:text-4xl">
+        <h2 data-reveal className="font-display text-3xl font-semibold text-soft-white sm:text-4xl">
           Experience
         </h2>
-        <p className="mt-2 max-w-2xl text-sm text-soft-white/55">
+        <p data-reveal className="mt-2 max-w-2xl text-sm text-soft-white/55">
           Timeline of roles, from internship to AI product engineering.
         </p>
 
@@ -18,6 +18,7 @@ export function Experience() {
               {EXPERIENCE.map((job) => (
                 <article
                   key={`${job.company}-${job.period}`}
+                  data-reveal
                   className="glass-panel rounded-2xl p-5 sm:p-6"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">

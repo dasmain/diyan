@@ -12,11 +12,13 @@ import { Hero } from "@/components/sections/Hero";
 import { OpenSource } from "@/components/sections/OpenSource";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
+import { initScrollReveal } from "@/lib/scrollReveal";
 import { initSmoothScroll } from "@/lib/smoothScroll";
 import { useEffect } from "react";
 
 export default function App() {
   useEffect(() => initSmoothScroll(), []);
+  useEffect(() => initScrollReveal(), []);
 
   return (
     <>

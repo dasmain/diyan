@@ -25,10 +25,10 @@ export function CurrentlyExploring() {
   return (
     <section id="now" className="relative z-10 px-6 py-24" ref={rootRef}>
       <div className="mx-auto max-w-6xl">
-        <h2 className="font-display text-3xl font-semibold text-soft-white sm:text-4xl">
+        <h2 data-reveal className="font-display text-3xl font-semibold text-soft-white sm:text-4xl">
           Currently Exploring
         </h2>
-        <p className="mt-2 max-w-2xl text-sm text-soft-white/55">
+        <p data-reveal className="mt-2 max-w-2xl text-sm text-soft-white/55">
           Active technical curiosity, not a resume filler.
         </p>
 
@@ -38,6 +38,7 @@ export function CurrentlyExploring() {
             return (
               <article
                 key={item.title}
+                data-reveal
                 className="glass-panel relative overflow-hidden rounded-2xl p-6"
               >
                 <span className="orbit-ring absolute -right-6 -top-6 h-24 w-24 rounded-full border border-cyan-accent/40" />

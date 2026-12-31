@@ -12,14 +12,14 @@ export function About() {
   return (
     <section id="about" className="relative z-10 px-6 py-24">
       <div className="mx-auto max-w-4xl">
-        <h2 className="font-display text-3xl font-semibold text-soft-white sm:text-4xl">
+        <h2 data-reveal className="font-display text-3xl font-semibold text-soft-white sm:text-4xl">
           About
         </h2>
-        <p className="mt-2 max-w-2xl text-sm text-soft-white/55">
+        <p data-reveal className="mt-2 max-w-2xl text-sm text-soft-white/55">
           Secure systems, AI-aware products, and pragmatic delivery.
         </p>
 
-        <div className="glass-panel mt-8 rounded-2xl p-6 sm:p-8">
+        <div data-reveal className="glass-panel mt-8 rounded-2xl p-6 sm:p-8">
           <p className="text-base leading-relaxed text-soft-white/80">
             {PROFILE.shortBio}
           </p>

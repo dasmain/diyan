@@ -1,8 +1,11 @@
+import type { ConstellationName } from "./constellations";
+
 export type ProjectItem = {
   name: string;
   description: string;
   stack: string[];
   highlight?: string;
+  constellation: ConstellationName;
 };
 
 export const PROJECTS: ProjectItem[] = [
@@ -12,6 +15,7 @@ export const PROJECTS: ProjectItem[] = [
       "Interactive narrative game built on a MERN backend with live event features.",
     stack: ["MERN"],
     highlight: "Event-ready gameplay",
+    constellation: "candle",
   },
   {
     name: "AI Trading Platform",
@@ -27,6 +31,7 @@ export const PROJECTS: ProjectItem[] = [
       "Docker",
     ],
     highlight: "AI-powered trading",
+    constellation: "priceChart",
   },
   {
     name: "DICOM Viewer",
@@ -34,6 +39,7 @@ export const PROJECTS: ProjectItem[] = [
       "Medical imaging viewer with cornerstone tooling for radiologist-grade review workflows.",
     stack: ["React", "cornerstoneTools"],
     highlight: "Clinical imaging UX",
+    constellation: "lungs",
   },
   {
     name: "Telehealth Platform",
@@ -41,6 +47,7 @@ export const PROJECTS: ProjectItem[] = [
       "Real-time teleconsultations with video sessions, patient flows, and persistent records.",
     stack: ["MERN", "Jitsi", "PostgreSQL"],
     highlight: "Live clinical video calling",
+    constellation: "videoCall",
   },
   {
     name: "Radiologist Workflow Platform",
@@ -48,6 +55,7 @@ export const PROJECTS: ProjectItem[] = [
       "Multi-portal radiologist platform with custom text editors for structured reporting.",
     stack: ["Next.js", ".NET Core"],
     highlight: "Imaging ops at scale",
+    constellation: "monitor",
   },
   {
     name: "Medical Record Center",
@@ -55,6 +63,7 @@ export const PROJECTS: ProjectItem[] = [
       "File sharing between clients and admins, built on a databaseless architecture backed by AWS S3.",
     stack: ["React", "AWS S3"],
     highlight: "Databaseless file sharing",
+    constellation: "folder",
   },
   {
     name: "Laboratory Information System",
@@ -62,6 +71,7 @@ export const PROJECTS: ProjectItem[] = [
       "Lab data management with HL7 and FHIR message integration.",
     stack: ["React", "Node.js", "PostgreSQL", "HL7", "FHIR"],
     highlight: "Healthcare interoperability",
+    constellation: "flask",
   },
   {
     name: "Hospital Inventory System",
@@ -69,5 +79,6 @@ export const PROJECTS: ProjectItem[] = [
       "Hospital inventory tracking integrated with RFID scanners and printers.",
     stack: ["React", "Node.js", "PostgreSQL", "RFID"],
     highlight: "RFID-backed tracking",
+    constellation: "taggedBox",
   },
 ];
