@@ -6,19 +6,31 @@ export type SkillGroup = {
 export const SKILLS: SkillGroup[] = [
   {
     category: "Frontend",
-    skills: ["React", "Next.js", "Angular", "TypeScript"],
+    skills: ["React", "React Native", "Next.js", "Angular", "TypeScript"],
   },
   {
     category: "Backend",
-    skills: ["Node.js", "NestJS", "Express", "Python", ".NET Core", "Spring Boot"],
+    skills: [
+      "Node.js",
+      "NestJS",
+      "Express",
+      "Python",
+      ".NET Core",
+      "Spring Boot",
+      "Microservices",
+      "Background Workers",
+      "BullMQ",
+      "RabbitMQ",
+      "Jest",
+    ],
   },
   {
     category: "Data",
-    skills: ["PostgreSQL", "MongoDB"],
+    skills: ["PostgreSQL", "MongoDB", "Redis"],
   },
   {
     category: "Cloud / DevOps",
-    skills: ["AWS", "Docker", "Git", "Render"],
+    skills: ["AWS", "Docker", "Linux", "CI/CD", "Jenkins", "Git", "Render"],
   },
   {
     category: "AI",

@@ -9,10 +9,10 @@ export type OpenSourceItem = {
 
 export const OPEN_SOURCE: OpenSourceItem[] = [
   {
-    name: "NestJS API Boilerplate",
+    name: "NestJS SaaS Starter Kit",
     description:
-      "Starter template with auth, validation, and clean architecture. A reusable base for NestJS APIs.",
-    stack: ["NestJS", "TypeScript", "Passport", "Stripe", "PostgreSQL"],
+      "NestJS API boilerplate for SaaS products, with JWT auth and refresh tokens, RBAC, Stripe subscriptions, email, and Swagger docs.",
+    stack: ["NestJS", "TypeScript", "Prisma", "PostgreSQL", "Stripe", "Docker", "Jest"],
     linkKey: "nestjsBoilerplate",
   },
   {
@@ -28,5 +28,26 @@ export const OPEN_SOURCE: OpenSourceItem[] = [
       "Highlight unused CSS Global Classes in your files or project.",
     stack: ["VSCode", "Extension", "TypeScript"],
     linkKey: "highlightUnusedCss",
+  },
+  {
+    name: "WPM Calculator",
+    description:
+      "A words-per-minute typing test for measuring and improving typing speed.",
+    stack: ["TypeScript"],
+    linkKey: "wpmCalculator",
+  },
+  {
+    name: "Smart Attendance",
+    description:
+      "Final-year project: an LMS and attendance system that marks attendance in bulk using facial recognition.",
+    stack: ["React", "Node.js", "Python"],
+    linkKey: "smartAttendance",
+  },
+  {
+    name: "BeFit",
+    description:
+      "Academic project: a mobile fitness app for tracking activity, nutrition, sleep, body metrics, and fitness goals.",
+    stack: ["Flutter", "Node.js"],
+    linkKey: "befit",
   },
 ];
