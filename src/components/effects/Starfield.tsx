@@ -1,15 +1,17 @@
 "use client";
 
+import { isJumping } from "@/lib/smoothScroll";
 import { useEffect, useRef } from "react";
 
 // far to near: nearer stars are bigger, rarer and move more with scroll and pointer
 const LAYERS = [
-  { share: 0.6, radius: 0.55, scroll: 0.03, pointer: 4 },
-  { share: 0.3, radius: 0.85, scroll: 0.08, pointer: 10 },
-  { share: 0.1, radius: 1.35, scroll: 0.16, pointer: 20 },
+  { share: 0.6, radius: 0.55, scroll: 0.03, pointer: 4, streak: 40 },
+  { share: 0.3, radius: 0.85, scroll: 0.08, pointer: 10, streak: 90 },
+  { share: 0.1, radius: 1.35, scroll: 0.16, pointer: 20, streak: 170 },
 ] as const;
 const DENSITY = 0.0002;
 const COLORS = ["#ffffff", "#ffffff", "#c7d2fe", "#a5f3fc"];
+const WARP_SPEED = 4; // scroll speed, in px per ms, that gives full-length streaks
 const METEOR_ANGLE = Math.PI / 5;
 const METEOR_SPEED = 0.9; // px per ms
 const METEOR_LIFE = 1100; // ms
@@ -56,6 +58,9 @@ export function Starfield({ className }: { className?: string }) {
     let stars: Star[] = [];
     let frame = 0;
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    let warp = 0; // -1 to 1: how far, and which way, the stars are stretched
+    let lastScroll = window.scrollY;
+    let lastDraw = performance.now();
     let meteor: { x: number; y: number; start: number } | null = null;
     let nextMeteor = performance.now() + 2500;
 
@@ -103,6 +108,13 @@ export function Starfield({ className }: { className?: string }) {
       pointer.x += (pointer.targetX - pointer.x) * 0.05;
       pointer.y += (pointer.targetY - pointer.y) * 0.05;
 
+      const elapsed = Math.max(now - lastDraw, 1);
+      const speed = (scroll - lastScroll) / elapsed / WARP_SPEED;
+      const target = isJumping() ? Math.max(-1, Math.min(1, speed)) : 0;
+      warp += (target - warp) * (1 - Math.exp(-elapsed / 110));
+      lastScroll = scroll;
+      lastDraw = now;
+
       ctx.clearRect(0, 0, width, height);
       for (const { x, y, layer, alpha, color, phase, twinkle } of stars) {
         const px = wrap(x * width - pointer.x * layer.pointer, width);
@@ -117,6 +129,17 @@ export function Starfield({ className }: { className?: string }) {
         ctx.beginPath();
         ctx.arc(px, py, layer.radius, 0, Math.PI * 2);
         ctx.fill();
+
+        const streak = warp * layer.streak;
+        if (Math.abs(streak) > 1) {
+          ctx.globalAlpha *= 0.55;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = layer.radius * 1.4;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(px, py + streak);
+          ctx.stroke();
+        }
       }
       if (!still) drawMeteor(now);
     };

@@ -48,6 +48,30 @@ body {
   background: color-mix(in srgb, white 4%, transparent);
   border: 1px solid color-mix(in srgb, white 10%, transparent);
   backdrop-filter: blur(12px);
+  transition:
+    border-color 500ms ease,
+    box-shadow 500ms ease;
+}
+
+.glass-panel[data-active="true"] {
+  border-color: color-mix(in srgb, var(--color-cyan-accent) 45%, transparent);
+  box-shadow: 0 0 32px -8px color-mix(in srgb, var(--color-cyan-accent) 35%, transparent);
+}
+
+.planet-horizon {
+  --r: max(700px, 120vw);
+  background:
+    radial-gradient(ellipse 45% 110px at 50% 130px, color-mix(in srgb, var(--color-cyan-accent) 28%, transparent), transparent),
+    radial-gradient(
+      circle at 50% calc(var(--r) + 130px),
+      #04031a calc(var(--r) - 150px),
+      #0a1036 calc(var(--r) - 24px),
+      #1c7fa6 calc(var(--r) - 3px),
+      #a5f3fc var(--r),
+      color-mix(in srgb, var(--color-cyan-accent) 30%, transparent) calc(var(--r) + 3px),
+      color-mix(in srgb, var(--color-indigo-glow) 14%, transparent) calc(var(--r) + 40px),
+      transparent calc(var(--r) + 130px)
+    );
 }
 
 @media screen {

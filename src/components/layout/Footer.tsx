@@ -1,3 +1,4 @@
+import { PlanetHorizon } from "@/components/effects/PlanetHorizon";
 import { PERSONAL } from "@/data/personal";
 import { PROFILE } from "@/data/profile";
 import { Gamepad2, Sparkles, Tv } from "lucide-react";
@@ -12,7 +13,8 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 border-t border-white/10 px-6 pb-24 pt-12 md:pb-10">
+    <footer className="relative z-0 px-6 pb-24 pt-12 md:pb-10">
+      <PlanetHorizon />
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 md:flex-row">
         <div>
           <p className="font-display text-sm text-soft-white">

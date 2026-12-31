@@ -1,7 +1,10 @@
+import { useCenteredId } from "@/hooks/useCenteredId";
 import { TracingBeam } from "@/components/ui/tracing-beam";
 import { EXPERIENCE } from "@/data/experience";
 
 export function Experience() {
+  const activeJob = useCenteredId("#experience article");
+
   return (
     <section id="experience" className="relative z-10 px-6 py-24">
       <div className="mx-auto max-w-6xl">
@@ -15,10 +18,12 @@ export function Experience() {
         <div className="mt-12 pl-4 md:pl-8">
           <TracingBeam>
             <div className="space-y-10 pb-8 pl-6 md:pl-10">
-              {EXPERIENCE.map((job) => (
+              {EXPERIENCE.map((job, index) => (
                 <article
                   key={`${job.company}-${job.period}`}
+                  id={`job-${index}`}
                   data-reveal
+                  data-active={activeJob === `job-${index}`}
                   className="glass-panel rounded-2xl p-5 sm:p-6"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">

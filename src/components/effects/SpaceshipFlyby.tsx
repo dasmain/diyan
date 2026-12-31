@@ -39,6 +39,7 @@ export function SpaceshipFlyby({ className }: SpaceshipFlybyProps) {
       aria-hidden
     >
       <div className="spaceship absolute left-0 top-[28%] opacity-0">
+        <span className="absolute right-[92%] top-1/2 h-0.5 w-44 -translate-y-1/2 rounded-full bg-linear-to-r from-transparent via-nebula/40 to-cyan-accent/70 blur-[1px]" />
         <svg width="72" height="28" viewBox="0 0 72 28" fill="none">
           <path
             d="M4 14 L58 6 C64 5 68 8 70 14 C68 20 64 23 58 22 L4 14 Z"

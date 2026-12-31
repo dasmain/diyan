@@ -22,8 +22,8 @@ const CONTACT_LINKS = [
 
 export function Contact() {
   return (
-    <section id="contact" className="relative z-10 px-6 py-24">
-      <div className="mx-auto max-w-4xl text-center">
+    <section id="contact" className="relative z-10 flex min-h-[70vh] items-center px-6 pb-40 pt-24">
+      <div className="mx-auto w-full max-w-4xl text-center">
         <h2 data-reveal className="font-display text-3xl font-semibold text-soft-white sm:text-4xl">
           Contact
         </h2>

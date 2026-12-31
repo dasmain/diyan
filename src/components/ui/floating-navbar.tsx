@@ -1,10 +1,12 @@
 "use client";
 
+import { useCenteredId } from "@/hooks/useCenteredId";
 import { cn } from "@/lib/utils";
 import {
   AnimatePresence,
   motion,
   useMotionValueEvent,
+  useReducedMotion,
   useScroll,
 } from "framer-motion";
 import { useState, type ReactNode } from "react";
@@ -23,6 +25,8 @@ interface FloatingNavProps {
 
 export function FloatingNav({ navItems, className, children }: FloatingNavProps) {
   const { scrollY } = useScroll();
+  const still = useReducedMotion();
+  const activeId = useCenteredId("main > section");
   const [visible, setVisible] = useState(true);
   const [lastY, setLastY] = useState(0);
 
@@ -40,6 +44,7 @@ export function FloatingNav({ navItems, className, children }: FloatingNavProps)
   return (
     <AnimatePresence mode="wait">
       <motion.div
+        layoutRoot
         initial={{ opacity: 1, y: -100 }}
         animate={{ y: visible ? 0 : -100, opacity: visible ? 1 : 0 }}
         transition={{ duration: 0.2 }}
@@ -52,10 +57,22 @@ export function FloatingNav({ navItems, className, children }: FloatingNavProps)
           <a
             key={item.link}
             href={item.link}
-            className="relative flex shrink-0 items-center space-x-1 px-2 py-1 text-xs font-medium text-soft-white/70 transition hover:text-cyan-accent lg:text-sm"
+            aria-current={item.link === `#${activeId}` ? "location" : undefined}
+            className="relative flex shrink-0 items-center gap-1 px-2 py-1 text-xs font-medium text-soft-white/70 transition hover:text-cyan-accent aria-[current]:text-soft-white lg:text-sm"
           >
             {item.icon && <span className="block sm:hidden">{item.icon}</span>}
             <span className="hidden sm:block">{item.name}</span>
+            {item.link === `#${activeId}` && (
+              <motion.span
+                layoutId="nav-dot"
+                transition={
+                  still
+                    ? { duration: 0 }
+                    : { type: "spring", stiffness: 260, damping: 28 }
+                }
+                className="absolute inset-x-0 -bottom-0.5 mx-auto h-1 w-1 rounded-full bg-cyan-accent shadow-[0_0_8px_var(--color-cyan-accent)]"
+              />
+            )}
           </a>
         ))}
         {children}

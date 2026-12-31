@@ -12,11 +12,11 @@ import { useRef } from "react";
 
 // spread: how large the orbit grows as you scroll away; outer planets leave first
 const PLANETS = [
-  { size: 8, orbit: 56, color: "#94a3b8", seconds: 8, spread: 1.25 },
-  { size: 11, orbit: 88, color: "#22d3ee", seconds: 12, spread: 1.5 },
-  { size: 14, orbit: 124, color: "#7c3aed", seconds: 16, spread: 1.8 },
-  { size: 10, orbit: 160, color: "#6366f1", seconds: 20, spread: 2.15 },
-  { size: 18, orbit: 200, color: "#2eb9df", seconds: 26, spread: 2.6 },
+  { size: 10, orbit: 56, color: "#94a3b8", seconds: 8, spread: 1.25 },
+  { size: 14, orbit: 88, color: "#22d3ee", seconds: 12, spread: 1.5 },
+  { size: 20, orbit: 124, color: "#7c3aed", seconds: 16, spread: 1.8 },
+  { size: 14, orbit: 160, color: "#6366f1", seconds: 20, spread: 2.15 },
+  { size: 26, orbit: 200, color: "#2eb9df", seconds: 26, spread: 2.6, ringed: true },
 ] as const;
 
 type SolarSystemProps = {
@@ -47,7 +47,7 @@ export function SolarSystem({ className }: SolarSystemProps) {
         className="absolute inset-0 z-10"
         style={still ? undefined : { scale: sunScale, opacity: sunOpacity }}
       >
-        <div className="animate-sun absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-linear-to-br from-amber-200 via-orange-400 to-rose-500 shadow-[0_0_40px_rgba(251,146,60,0.55)]" />
+        <div className="animate-sun absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_38%_32%,#fef3c7,#fcd34d_25%,#fb923c_60%,#f43f5e)] shadow-[0_0_40px_rgba(251,146,60,0.55)]" />
       </motion.div>
       {PLANETS.map((planet) => (
         <Orbit
@@ -89,15 +89,34 @@ function Orbit({
         }}
       >
         <span
-          className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_12px_currentColor]"
-          style={{
-            width: planet.size,
-            height: planet.size,
-            backgroundColor: planet.color,
-            color: planet.color,
-          }}
-        />
+          className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2"
+          style={{ width: planet.size, height: planet.size, color: planet.color }}
+        >
+          {"ringed" in planet && <RingHalf side="back" seconds={planet.seconds} />}
+          {/* the sun is always below the planet here, because the whole orbit turns */}
+          <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_95%,color-mix(in_srgb,currentColor_45%,white),currentColor_40%,color-mix(in_srgb,currentColor_22%,#030014)_85%)] shadow-[0_3px_14px_-1px_currentColor]" />
+          {"ringed" in planet && <RingHalf side="front" seconds={planet.seconds} />}
+        </span>
       </div>
     </motion.div>
+  );
+}
+
+/** Half a planet's ring, turning against the orbit so its tilt stays put. */
+function RingHalf({ side, seconds }: { side: "back" | "front"; seconds: number }) {
+  return (
+    <span
+      className="absolute inset-0 animate-spin [animation-direction:reverse]"
+      style={{ animationDuration: `${seconds}s` }}
+    >
+      <span
+        className={cn(
+          "absolute left-1/2 top-1/2 h-[55%] w-[210%] -translate-x-1/2 -translate-y-1/2 -rotate-20 rounded-[50%] border-2 border-indigo-200/70",
+          side === "back"
+            ? "[clip-path:inset(0_0_50%_0)]"
+            : "[clip-path:inset(50%_0_0_0)]",
+        )}
+      />
+    </span>
   );
 }

@@ -14,26 +14,26 @@ export function TracingBeam({
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start start", "end start"],
+    offset: ["start center", "end center"],
   });
 
   const contentRef = useRef<HTMLDivElement>(null);
   const [svgHeight, setSvgHeight] = useState(0);
 
   useEffect(() => {
-    if (contentRef.current) {
-      setSvgHeight(contentRef.current.offsetHeight);
-    }
+    const content = contentRef.current;
+    if (!content) return;
+    const observer = new ResizeObserver(() => setSvgHeight(content.offsetHeight));
+    observer.observe(content);
+    return () => observer.disconnect();
   }, []);
 
-  const y1 = useSpring(
-    useTransform(scrollYProgress, [0, 0.6], [50, svgHeight]),
-    { stiffness: 500, damping: 80 },
-  );
-  const y2 = useSpring(
-    useTransform(scrollYProgress, [0, 1], [50, svgHeight - 200]),
-    { stiffness: 500, damping: 80 },
-  );
+  const progress = useSpring(scrollYProgress, { stiffness: 500, damping: 80 });
+  const shipY = useTransform(progress, [0, 1], [0, svgHeight]);
+  // follow the bend in the beam's path
+  const bend = svgHeight * 0.8;
+  const shipX = useTransform(shipY, [bend, bend + 24], [19, 1]);
+  const trailStart = useTransform(shipY, (y) => y - 260);
 
   return (
     <motion.div
@@ -70,16 +70,31 @@ export function TracingBeam({
               gradientUnits="userSpaceOnUse"
               x1="0"
               x2="0"
-              y1={y1}
-              y2={y2}
+              y1={trailStart}
+              y2={shipY}
             >
-              <stop stopColor="#18CCFC" stopOpacity="0" />
-              <stop stopColor="#18CCFC" />
-              <stop offset="0.325" stopColor="#6344F5" />
-              <stop offset="1" stopColor="#AE48FF" stopOpacity="0" />
+              <stop stopColor="#AE48FF" stopOpacity="0" />
+              <stop offset="0.6" stopColor="#6344F5" />
+              <stop offset="1" stopColor="#18CCFC" />
+              <stop offset="1" stopColor="#18CCFC" stopOpacity="0" />
             </motion.linearGradient>
           </defs>
         </svg>
+        <motion.div
+          className="absolute left-4 top-4 motion-reduce:hidden"
+          style={{ x: shipX, y: shipY }}
+          aria-hidden
+        >
+          <svg
+            viewBox="0 0 12 22"
+            className="block w-3 -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_6px_#22d3ee]"
+          >
+            <path d="M4 7 L6 0 L8 7 Z" fill="#7C3AED" />
+            <path d="M0 9 L3 6 L3 12 Z M12 9 L9 6 L9 12 Z" fill="#22D3EE" />
+            <path d="M3 6 H9 V14 Q9 19 6 22 Q3 19 3 14 Z" fill="#E2E8F0" />
+            <circle cx="6" cy="13" r="1.4" fill="#0B0D2B" />
+          </svg>
+        </motion.div>
       </div>
       <div ref={contentRef}>{children}</div>
     </motion.div>
