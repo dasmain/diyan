@@ -14,13 +14,14 @@ export type ProjectItem = {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    name: "Clue By Candlelight",
+    name: "DICOM Viewer",
     description:
-      "Interactive narrative game built on a MERN backend with live event features.",
-    stack: ["MERN"],
-    highlight: "Event-ready gameplay",
-    constellation: "candle",
-    countries: ["Australia"],
+      "Medical imaging viewer with cornerstone tooling for radiologist-grade review workflows.",
+    stack: ["React", "cornerstoneTools", "AWS S3"],
+    highlight: "Clinical imaging UX",
+    constellation: "lungs",
+    countries: ["Pakistan", "Saudi Arabia"],
+    caseStudy: DICOM_VIEWER,
   },
   {
     name: "AI Trading Platform",
@@ -41,14 +42,13 @@ export const PROJECTS: ProjectItem[] = [
     caseStudy: AI_TRADING_PLATFORM,
   },
   {
-    name: "DICOM Viewer",
+    name: "Clue By Candlelight",
     description:
-      "Medical imaging viewer with cornerstone tooling for radiologist-grade review workflows.",
-    stack: ["React", "cornerstoneTools", "AWS S3"],
-    highlight: "Clinical imaging UX",
-    constellation: "lungs",
-    countries: ["Pakistan", "Saudi Arabia"],
-    caseStudy: DICOM_VIEWER,
+      "Interactive narrative game built on a MERN backend with live event features.",
+    stack: ["MERN"],
+    highlight: "Event-ready gameplay",
+    constellation: "candle",
+    countries: ["Australia"],
   },
   {
     name: "Telehealth Platform",
