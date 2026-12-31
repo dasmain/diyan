@@ -22,12 +22,12 @@ const CONTACT_LINKS = [
 
 export function Contact() {
   return (
-    <section id="contact" className="relative z-10 flex min-h-[70vh] items-center px-6 pb-40 pt-24">
+    <section id="contact" className="relative z-10 px-6 py-24">
       <div className="mx-auto w-full max-w-4xl text-center">
         <h2 data-reveal className="font-display text-3xl font-semibold text-soft-white sm:text-4xl">
           Contact
         </h2>
-        <p data-reveal className="mx-auto mt-2 max-w-xl text-sm text-soft-white/55">
+        <p data-reveal className="mx-auto mt-2 max-w-xl text-sm text-soft-white/70">
           Open to full-stack and AI engineering conversations. Reach out via the
           channels below.
         </p>
@@ -51,7 +51,7 @@ export function Contact() {
           ))}
         </div>
 
-        <div data-reveal className="mt-8 space-y-1 text-sm text-soft-white/50">
+        <div data-reveal className="mt-8 space-y-1 text-sm text-soft-white/70">
           <p>
             <a
               href={`mailto:${PROFILE.email}`}

@@ -51,8 +51,16 @@ body {
   box-shadow: 0 0 32px -8px color-mix(in srgb, var(--color-cyan-accent) 35%, transparent);
 }
 
+.earth-footer {
+  /* never more than half the screen, so Contact stays in the middle of it */
+  --earth-r: min(clamp(560px, 42vw, 640px), 80svh);
+  --earth-visible: calc(var(--earth-r) * 0.6); /* 30% of its height */
+}
+
 .planet-horizon {
-  --r: max(700px, 120vw);
+  --r: var(--earth-r);
+  /* its bright edge fades out before it reaches the footer text */
+  mask-image: linear-gradient(to top, transparent var(--text-top, 50%), black calc(var(--text-top, 50%) + 110px));
   background:
     radial-gradient(ellipse 45% 110px at 50% 130px, color-mix(in srgb, var(--color-cyan-accent) 28%, transparent), transparent),
     radial-gradient(
