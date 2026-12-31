@@ -1,3 +1,4 @@
+import { AI_TRADING_PLATFORM, type CaseStudy } from "./caseStudies";
 import type { ConstellationName } from "./constellations";
 import type { CountryName } from "./countries";
 
@@ -8,6 +9,7 @@ export type ProjectItem = {
   highlight?: string;
   constellation: ConstellationName;
   countries: CountryName[];
+  caseStudy?: CaseStudy;
 };
 
 export const PROJECTS: ProjectItem[] = [
@@ -36,6 +38,7 @@ export const PROJECTS: ProjectItem[] = [
     highlight: "AI-powered trading",
     constellation: "priceChart",
     countries: ["United States"],
+    caseStudy: AI_TRADING_PLATFORM,
   },
   {
     name: "DICOM Viewer",

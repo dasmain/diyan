@@ -1,3 +1,4 @@
+import { CaseStudyView } from "@/components/effects/CaseStudyView";
 import { Constellation } from "@/components/effects/Constellation";
 import { ProjectGlobe } from "@/components/effects/ProjectGlobe";
 import {
@@ -7,10 +8,39 @@ import {
 } from "@/components/ui/3d-card";
 import type { CountryName } from "@/data/countries";
 import { PROJECTS } from "@/data/projects";
-import { useState } from "react";
+import { cn } from "@/lib/utils";
+import { AnimatePresence } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+const projectInAddress = () =>
+  PROJECTS.find(({ caseStudy }) => caseStudy && location.hash === `#${caseStudy.slug}`);
 
 export function Projects() {
   const [country, setCountry] = useState<CountryName | null>(null);
+  const [opened, setOpened] = useState(projectInAddress);
+  const drawingRef = useRef<Element | null>(null);
+
+  // the address decides what is open, so links and the Back button work
+  useEffect(() => {
+    const sync = () => setOpened(projectInAddress());
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  const openCaseStudy = (slug: string, card: Element) => {
+    drawingRef.current = card.querySelector(".constellation");
+    history.pushState({ fromCard: true }, "", `#${slug}`);
+    setOpened(projectInAddress());
+  };
+
+  const closeCaseStudy = () => {
+    if (!projectInAddress()) return; // already closing
+    if (history.state?.fromCard) return history.back();
+    history.replaceState(null, "", "#work-projects");
+    setOpened(undefined);
+    document.querySelector("#work-projects")?.scrollIntoView();
+  };
 
   return (
     <section id="projects" className="relative z-10 px-6 pb-24 pt-20">
@@ -32,7 +62,14 @@ export function Projects() {
               >
                 <CardBody
                   data-active={country !== null && project.countries.includes(country)}
-                  className="glass-panel group/card relative rounded-2xl p-6"
+                  className={cn(
+                    "glass-panel group/card relative rounded-2xl p-6",
+                    project.caseStudy && "cursor-pointer",
+                  )}
+                  // the whole card opens it; keyboards reach it through the button
+                  onClick={(event) =>
+                    project.caseStudy && openCaseStudy(project.caseStudy.slug, event.currentTarget)
+                  }
                 >
                   <CardItem translateZ={60} className="w-full">
                     <Constellation name={project.constellation} />
@@ -68,12 +105,33 @@ export function Projects() {
                       </span>
                     ))}
                   </CardItem>
+                  {project.caseStudy && (
+                    <CardItem translateZ={40} className="mt-5">
+                      <button
+                        type="button"
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-cyan-accent/40 px-4 py-2 text-xs text-cyan-accent transition hover:bg-cyan-accent/10"
+                      >
+                        Read the case study <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </CardItem>
+                  )}
                 </CardBody>
               </CardContainer>
             </div>
           ))}
         </div>
       </div>
+      <AnimatePresence>
+        {opened?.caseStudy && (
+          <CaseStudyView
+            key={opened.caseStudy.slug}
+            project={opened}
+            study={opened.caseStudy}
+            drawing={drawingRef.current}
+            onClose={closeCaseStudy}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }

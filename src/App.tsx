@@ -28,13 +28,13 @@ export default function App() {
       <main className="relative z-10">
         <Hero />
         <About />
-        <CurrentlyExploring />
-        <Skills />
-        <Experience />
         <Projects />
+        <Experience />
+        <Skills />
         <OpenSource />
         <AcademicProjects />
         <Education />
+        <CurrentlyExploring />
         <Contact />
       </main>
       <Footer />
