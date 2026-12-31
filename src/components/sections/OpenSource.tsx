@@ -24,7 +24,7 @@ export function OpenSource() {
           Open Source
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-soft-white/55">
-          Independent builds, lighter visual weight than client work.
+          Independent builds and academic projects.
         </p>
 
         <div className="mt-10 space-y-4">
@@ -33,7 +33,7 @@ export function OpenSource() {
             return (
               <article
                 key={item.name}
-                className="oss-card flex flex-col gap-4 rounded-xl border border-dashed border-white/15 bg-transparent px-5 py-4 opacity-0 transition hover:border-cyan-accent/30 sm:flex-row sm:items-center sm:justify-between"
+                className="oss-card flex flex-col gap-4 rounded-xl border border-dashed border-white/15 bg-transparent px-5 py-4 opacity-0 motion-reduce:opacity-100 transition hover:border-cyan-accent/30 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
                   <h3 className="font-display text-lg text-soft-white">

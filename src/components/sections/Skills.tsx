@@ -35,7 +35,7 @@ export function Skills() {
                 {group.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="skill-pill rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-soft-white/80 opacity-0"
+                    className="skill-pill rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-soft-white/80 opacity-0 motion-reduce:opacity-100"
                   >
                     {skill}
                   </span>
