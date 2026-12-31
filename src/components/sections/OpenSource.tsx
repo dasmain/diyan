@@ -1,20 +1,49 @@
 import { LINKS } from "@/data/links";
-import { OPEN_SOURCE } from "@/data/openSource";
+import { ACADEMIC_PROJECTS, OPEN_SOURCE, type OpenSourceItem } from "@/data/openSource";
 import { ExternalLink, Github } from "lucide-react";
 
 export function OpenSource() {
   return (
-    <section id="opensource" className="relative z-10 px-6 py-24">
+    <RepoSection
+      id="opensource"
+      title="Open Source"
+      intro="Independent builds and developer tools."
+      items={OPEN_SOURCE}
+    />
+  );
+}
+
+export function AcademicProjects() {
+  return (
+    <RepoSection
+      id="academic"
+      title="Academic Projects"
+      intro="Built during my software engineering degree at Bahria University."
+      items={ACADEMIC_PROJECTS}
+    />
+  );
+}
+
+type RepoSectionProps = {
+  id: string;
+  title: string;
+  intro: string;
+  items: OpenSourceItem[];
+};
+
+function RepoSection({ id, title, intro, items }: RepoSectionProps) {
+  return (
+    <section id={id} className="relative z-10 px-6 py-24">
       <div className="mx-auto max-w-6xl">
         <h2 data-reveal className="font-display text-3xl font-semibold text-soft-white sm:text-4xl">
-          Open Source
+          {title}
         </h2>
         <p data-reveal className="mt-2 max-w-2xl text-sm text-soft-white/55">
-          Independent builds and academic projects.
+          {intro}
         </p>
 
         <div className="mt-10 space-y-4">
-          {OPEN_SOURCE.map((item) => {
+          {items.map((item) => {
             const href = LINKS[item.linkKey];
             return (
               <article

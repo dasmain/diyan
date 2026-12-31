@@ -9,7 +9,7 @@ import { CurrentlyExploring } from "@/components/sections/CurrentlyExploring";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
-import { OpenSource } from "@/components/sections/OpenSource";
+import { AcademicProjects, OpenSource } from "@/components/sections/OpenSource";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { initScrollReveal } from "@/lib/scrollReveal";
@@ -33,6 +33,7 @@ export default function App() {
         <Experience />
         <Projects />
         <OpenSource />
+        <AcademicProjects />
         <Education />
         <Contact />
       </main>

@@ -36,6 +36,9 @@ export const OPEN_SOURCE: OpenSourceItem[] = [
     stack: ["TypeScript"],
     linkKey: "wpmCalculator",
   },
+];
+
+export const ACADEMIC_PROJECTS: OpenSourceItem[] = [
   {
     name: "Smart Attendance",
     description:
@@ -46,7 +49,7 @@ export const OPEN_SOURCE: OpenSourceItem[] = [
   {
     name: "BeFit",
     description:
-      "Academic project: a mobile fitness app for tracking activity, nutrition, sleep, body metrics, and fitness goals.",
+      "A mobile fitness app for tracking activity, nutrition, sleep, body metrics, and fitness goals.",
     stack: ["Flutter", "Node.js"],
     linkKey: "befit",
   },
