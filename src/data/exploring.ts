@@ -1,20 +1,32 @@
 export type ExploringItem = {
   title: string;
   description: string;
-  icon: "Brain" | "FileCode";
+  icon: "ListChecks" | "ShieldCheck" | "FileCode" | "Network";
 };
 
 export const EXPLORING: ExploringItem[] = [
   {
-    title: "RAG Systems",
+    title: "Testing AI Answers",
     description:
-      "Production-grade retrieval pipelines and context-aware AI features, aligned with stock-trading and knowledge workloads at VinnCorp.",
-    icon: "Brain",
+      "Learning to measure whether RAG systems and agents give correct answers, and to catch it when a change makes them worse.",
+    icon: "ListChecks",
   },
   {
-    title: "OWASP Secure Coding Practices",
+    title: "AI Security",
     description:
-      "Exploring the OWASP Secure Coding Practices and its implications for secure coding practices.",
+      "Working through the OWASP Top 10 for LLM apps, starting with prompt injection and limiting what an agent's tools can do.",
+    icon: "ShieldCheck",
+  },
+  {
+    title: "Secure Coding (OWASP)",
+    description:
+      "Working through the OWASP secure coding checklist and applying it to login, access control and input handling in the apps I build.",
     icon: "FileCode",
+  },
+  {
+    title: "System Design",
+    description:
+      "Studying how systems hold up under real load: caching, queues, database scaling, and recovering when one part fails.",
+    icon: "Network",
   },
 ];

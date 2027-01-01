@@ -3,11 +3,13 @@
 import { EXPLORING } from "@/data/exploring";
 import { useAnimeScope } from "@/hooks/useAnimeScope";
 import { animate, stagger } from "animejs";
-import { Brain, FileCode } from "lucide-react";
+import { FileCode, ListChecks, Network, ShieldCheck } from "lucide-react";
 
 const ICONS = {
-  Brain,
+  ListChecks,
+  ShieldCheck,
   FileCode,
+  Network,
 } as const;
 
 export function CurrentlyExploring() {
